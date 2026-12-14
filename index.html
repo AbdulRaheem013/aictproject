@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATELIER MEN | Defined by Style</title>
+  <!-- Fonts (fallbacks are used if you are offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER / NAVIGATION ========== -->
+  <header class="site-header">
+    <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Open menu">&#9776;</button>
+    <a href="#home" class="logo">ATELIER MEN</a>
+
+    <nav id="main-nav" class="main-nav">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#shop" data-nav="new">New Arrivals</a>
+
+      <!-- Clothing dropdown: categories are filled in by script.js -->
+      <div class="dropdown">
+        <a href="#shop" class="dropdown-toggle">Clothing &#9662;</a>
+        <div id="clothing-menu" class="dropdown-menu"></div>
+      </div>
+
+      <a href="#best-sellers">Best Sellers</a>
+      <a href="#shop" data-nav="sale" class="sale-link">Sale</a>
+    </nav>
+
+    <div class="header-icons">
+      <button id="search-btn" class="icon-btn" aria-label="Search">&#9906;</button>
+      <button id="wishlist-btn" class="icon-btn" aria-label="Wishlist">&#9825;<span id="wishlist-count" class="badge">0</span></button>
+      <button id="cart-btn" class="icon-btn" aria-label="Shopping bag">&#128717;<span id="cart-count" class="badge">0</span></button>
+    </div>
+  </header>
+
+  <!-- Search bar (hidden until the search icon is clicked) -->
+  <div id="search-bar" class="search-bar hidden">
+    <input type="search" id="search-input" placeholder="Search shirts, jeans, hoodies...">
+  </div>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero">
+      <!-- Slider backgrounds: add or remove .slide divs to change the number of slides -->
+      <div class="slide active" id="slide-1"></div>
+      <div class="slide" id="slide-2"></div>
+      <div class="slide" id="slide-3"></div>
+      <button class="slider-arrow prev" id="slide-prev" aria-label="Previous slide">&#8249;</button>
+      <button class="slider-arrow next" id="slide-next" aria-label="Next slide">&#8250;</button>
+      <div class="slider-dots" id="slider-dots"></div>
+
+      <div class="hero-content">
+        <h1>ELEVATE YOUR<br>EVERYDAY.</h1>
+        <p>Contemporary essentials. Timeless expression.</p>
+        <a href="#shop" class="btn btn-light">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- ========== SHOP BY CATEGORY ========== -->
+    <section class="section">
+      <h2 class="section-title">Shop by category</h2>
+      <div id="category-grid" class="category-grid"></div>
+    </section>
+
+    <!-- ========== NEW ARRIVALS (also shows filtered results) ========== -->
+    <section id="shop" class="section">
+      <div class="section-head">
+        <h2 id="shop-title" class="section-title">New arrivals</h2>
+        <button id="clear-filter" class="link-btn hidden">Show all products</button>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- ========== FEATURED COLLECTION ========== -->
+    <section class="featured">
+      <div class="featured-content">
+        <h2>THE NEW STANDARD.</h2>
+        <p>Heavyweight denim, brushed cotton and tailored outerwear for the season ahead.</p>
+        <a href="#shop" class="btn btn-light" data-nav="all">Explore Collection</a>
+      </div>
+    </section>
+
+    <!-- ========== BEST SELLERS ========== -->
+    <section id="best-sellers" class="section">
+      <h2 class="section-title">Best sellers</h2>
+      <div id="bestseller-grid" class="product-grid"></div>
+    </section>
+
+    <!-- ========== NEWSLETTER ========== -->
+    <section class="newsletter">
+      <h2>Join the list</h2>
+      <p>New drops and private sales, straight to your inbox.</p>
+      <form id="newsletter-form" novalidate>
+        <input type="email" id="newsletter-email" placeholder="Your email address">
+        <button type="submit" class="btn btn-dark">Subscribe</button>
+      </form>
+      <p id="newsletter-message" class="form-message"></p>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-col">
+      <h3>ATELIER MEN</h3>
+      <p>Defined by style.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Customer Support</a>
+      <a href="#">Shipping Information</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow us</h4>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p class="copyright">&copy; 2026 ATELIER MEN. University project demo.</p>
+  </footer>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div id="overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="drawer">
+    <div class="drawer-head">
+      <h3>Your bag</h3>
+      <button id="close-cart" class="icon-btn" aria-label="Close bag">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="drawer-foot">
+      <p class="cart-total">Total: <strong id="cart-total">PKR 0</strong></p>
+      <button class="btn btn-dark full" id="checkout-btn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ========== WISHLIST DRAWER ========== -->
+  <aside id="wishlist-drawer" class="drawer">
+    <div class="drawer-head">
+      <h3>Wishlist</h3>
+      <button id="close-wishlist" class="icon-btn" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div id="wishlist-items" class="cart-items"></div>
+  </aside>
+
+  <!-- ========== PRODUCT DETAIL MODAL ========== -->
+  <div id="product-modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="close-modal" class="icon-btn modal-close" aria-label="Close">&times;</button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Small message that pops up at the bottom -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Link to our JavaScript file (at the end so the HTML loads first) -->
+  <script src="script.js"></script>
+</body>
+</html>
